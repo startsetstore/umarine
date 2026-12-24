@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<!-- ULTRAMARINE_MAIN_PAGE -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<!--   <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"> -->
+  <link rel="stylesheet" href="../../css/styles.css">
+  <meta name="robots" content="index, follow">
+  <link rel="icon" type="image/png" href="/images/favicon.png">
+  <link rel="alternate" hreflang="ru" href="https://umarin.ru/" />
+  <link rel="canonical" href="https://umarin.ru/">
+
+
+	<script>
+	  const region = localStorage.getItem("user_region");
+	  const city = localStorage.getItem("user_city");
+
+	  const path = location.pathname;
+	  const alreadyInCityPath = path.includes(`/${region}/${city}/`);
+	  const isRoot = path === "/" || path === "/index.html" || path === "" || path === "/index.html/";
+
+	  if (region && city && !alreadyInCityPath && isRoot) {
+		const hash = location.hash;
+		location.replace(`/${region}/${city}/index.html${hash}`);
+	  }
+	</script>
+
+  <title>Мебель, бытовая техника в г.Уссурийск - ULTRAMARINE</title>
+<meta name="description" content="Витрина мебели и бытовой техники в наличии в г.Уссурийск. Продавайте и покупайте товары напрямую.">
+
+<meta property="og:title" content="Мебель и техника в наличии в Уссурийске — ULTRAMARINE">
+<meta property="og:description" content="Продавайте и покупайте мебель и бытовую технику напрямую. Объявления от частников и партнёров.">
+<meta property="og:image" content="https://umarin.ru/images/preview.jpg">
+<meta property="og:url" content="https://umarin.ru/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Мебель и техника в наличии в Уссурийске — ULTRAMARINE">
+<meta name="twitter:description" content="Продавайте и покупайте мебель и технику напрямую. Без посредников.">
+<meta name="twitter:image" content="https://umarin.ru/images/preview.jpg">
+<meta name="twitter:url" content="https://umarin.ru/">
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Store",
+  "name": "ULTRAMARINE",
+  "image": "https://umarin.ru/images/preview.png",
+  "url": "https://umarin.ru/",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Уссурийск",
+    "addressCountry": "RU"
+  },
+  "description": "Витрина мебели и бытовой техники в наличии. Прямые объявления от продавцов и партнёров.",
+  "telephone": "+79996005060"
+}
+</script>
+
+
+
+</head>
+<body>
+<div id="loader-overlay">
+  <div class="loader"></div>
+</div>
+
+<header>
+    <div class="location" style="display:flex;flex-direction:column;align-items:flex-start;">
+
+    <div class="logo" style="font-size:20px;font-weight:bold;">ULTRA<span style="background: linear-gradient(45deg, #1e3a8a, #3b82f6); -webkit-background-clip: text; color: transparent;">MARINE
+	</div>
+	<div id="city-selector" style="font-size:10px;display:flex;align-items:center;cursor:pointer;">
+	  <img src="../../images/siteicon/location.svg" alt="Локация" style="width:10px; height:10px; margin-right:2px;">
+	  <span id="selected-city"><u>Выбрать город</u></span>	  
+	</div>
+
+
+  </div>
+<div id="city-hint" style="display: none; position: absolute; top: 25px; left: 0; background: rgba(42, 41, 53, 0.85); color: #fff; padding: 8px 12px; font-size: 12px; border-radius: 8px; white-space: nowrap; box-shadow: 0 4px 10px #0008; opacity: 1; transition: opacity 0.3s ease; z-index: 999;">
+🔄 Можно сменить город<div style="position: absolute; top: -6px; left: 10px; width: 0; height: 0; border-left: 6px solid transparent; border-right: 6px solid transparent; border-bottom: 6px solid rgba(42, 41, 53, 0.85);"></div></div>
+
+<div class="logo-block" style="display:flex;justify-content:center;flex:1;">
+  <img src="/images/logo.png" alt="ULTRAMARINE" style="height:50px;">
+</div>
+
+
+  <div class="contacts">
+		<div class="contact-icons">
+		  <a href="https://t.me/ultramarine" target="_blank">
+			<img src="../../images/watg/tg.png" alt="Telegram" style="width:19px;height:19px;">
+		  </a>
+		  <a href="https://wa.me/79996005060" target="_blank">
+			<img src="../../images/watg/wa.png" alt="WhatsApp" style="width:19px;height:19px;">
+		  </a>
+		</div>
+
+    <div style="font-size:10px;" class="phone-number">тел. 8 (999) 600-50-60</div>
+  </div>
+</header>
+<div id="city-modal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:#000000aa;z-index:1000;">
+  <div class="city-modal-wrapper">
+    <h3 class="city-modal-title">Выберите город</h3>
+    <div id="city-list" class="city-modal-list"></div>
+	<div class="city-footer-msg">
+	  ⚠️ Вашего города пока нет в списке? <br>
+	  Напишите нам — возможно, именно вы станете первым партнёром в своём регионе.
+	  <br><a href="https://t.me/ultramarine" target="_blank">Связаться</a>
+	</div>
+
+    <button id="city-close-btn" class="city-modal-close">✕</button>
+  </div>
+</div>
+
+
+<h1 style="position:absolute; left:-9999px; top:auto; width:1px; height:1px; overflow:hidden;">Уссурийск каталог мебели и техники</h1>
+
+<div class="top-section-wrapper">
+<div class="left-panel" id="panel">
+<div class="center-mark"></div>
+  <div class="left-panel-content" id="drum">
+
+    <div class="category-option">
+      <img src="../../images/siteicon/divan.svg" alt="Диваны" class="icon">
+      <span class="label">Диваны</span>
+    </div>
+    <div class="category-option">
+      <img src="../../images/siteicon/krovat.svg" alt="Кровати" class="icon">
+      <span class="label">Кровати</span>
+    </div>
+    <div class="category-option">
+      <img src="../../images/siteicon/fff.svg" alt="Шкафы" class="icon">
+      <span class="label">Шкафы</span>
+    </div>
+    <div class="category-option">
+      <img src="../../images/siteicon/komod.svg" alt="Комоды" class="icon">
+      <span class="label">Комоды</span>
+    </div>
+    <div class="category-option">
+      <img src="../../images/siteicon/kitchen.svg" alt="Кухни" class="icon">
+      <span class="label">Кухня</span>
+    </div>	
+
+
+  </div>
+</div>
+
+
+
+
+<div class="right-panel">
+  <!-- Карусель Продано -->
+  <div class="carousel-block sold-carousel">
+    <div class="carousel-track" id="sold-carousel-inner"></div>
+
+  </div>
+
+  <!-- Карусель Инфо -->
+  <div class="carousel-block info-carousel">
+    <div class="carousel-track" id="info-carousel-inner"></div>
+  </div>
+</div>
+
+</div>
+
+<script>
+document.querySelector('.right-panel').addEventListener('click', () => {
+
+  const soldImg = document.querySelector(
+    '#sold-carousel-inner .carousel-item.active img'
+  );
+
+  const infoImg = document.querySelector(
+    '#info-carousel-inner .carousel-item.active img'
+  );
+
+  if (!soldImg || !infoImg) return;
+
+  const overlay = document.createElement('div');
+
+  overlay.style.cssText = `
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.9);
+    z-index:99999;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    cursor:pointer;
+  `;
+
+	overlay.innerHTML = `
+	  <div style="
+		width:min(88vw,700px);
+		position:relative;
+		padding:15px;
+		box-sizing:border-box;
+	  ">
+		<div style="
+		  position:absolute;
+		  top:-5px;
+		  right:20px;
+		  color:#fff;
+		  font-size:38px;
+		  line-height:1;
+		  z-index:2;
+		">✕</div>
+
+		<img src="${soldImg.src}" style="
+		  width:100%;
+		  display:block;
+		  border-radius:20px;
+		  margin-bottom:12px;
+		">
+
+		<img src="${infoImg.src}" style="
+		  width:100%;
+		  display:block;
+		  border-radius:20px;
+		">
+	  </div>
+	`;
+
+  overlay.onclick = () => overlay.remove();
+
+  document.body.appendChild(overlay);
+});
+</script>
+
+
+<div class="sort-info-row">
+
+
+<div class="info-icons">
+  <div class="info-icon" data-index="0" title="Осмотр">
+    <img src="../../images/sold/sold1.png" alt="Осмотр">
+  </div>
+  <div class="info-icon" data-index="1" title="Прозрачно">
+    <img src="../../images/sold/sold2.png" alt="Прозрачно">
+  </div>
+  <div class="info-icon" data-index="2" title="Связь">
+    <img src="../../images/sold/sold3.png" alt="Связь">
+  </div>
+
+</div>
+
+  <div class="sort-container">
+    <select id="sort-price">
+      <option value="default">По умолчанию</option>
+      <option value="asc">↑ Цена</option>
+      <option value="desc">↓ Цена</option>
+    </select>
+  </div>  
+  
+</div>
+
+
+<div class="availability-toggle">
+  <div class="availability-toggle-inner">
+    <button class="availability-btn active" data-type="all">Все</button>
+    <button class="availability-btn" data-type="nalichie">В наличии</button>
+    <button class="availability-btn" data-type="zakaz">🚚от 1 дня</button>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+<div class="products" id="listings"></div>
+
+
+
+
+
+
+
+
+<nav>
+  <a href="/" class="go-home">
+    <div class="nav-icon">
+      <img src="/images/navicon/katalog.png" alt="Каталог" style="width:25px;height:25px;">
+    </div>Главная
+  </a>
+
+  <a href="/reviews.html">
+    <div class="nav-icon">
+      <img src="/images/navicon/Obzor.png" alt="Обзоры" style="width:30px;height:30px;">
+    </div>Обзоры
+  </a>  
+
+  <a href="/sell.html" class="sell-button">
+    <div class="nav-icon">
+      <img src="/images/navicon/prodat.png" alt="Хочу Продать" style="width:20px;height:20px;">
+    </div>
+    <span style="position:relative; top:-5px;">Хочу Продать</span>
+  </a>
+
+  
+<a href="/" onclick="goToFavorites(event)">
+  <div class="nav-icon">
+    <img src="/images/navicon/onas.png" alt="Избранное" style="width:25px;height:25px;">
+  </div>Избранное
+</a>
+
+ 
+
+  <a href="javascript:void(0)" onclick="toggleSideMenu()">
+    <div class="nav-icon">
+      <img src="/images/navicon/menu.png" alt="Меню" style="width:22px;height:22px;">
+    </div>Меню
+  </a>
+</nav>
+
+<div id="sideMenu" class="side-menu">
+  <div class="menu-content">
+  	<a href="/adresa.html">Адреса</a>	
+    <a href="/usloviya.html">Условия использования</a>
+    <a href="/partners.html">Как стать партнером</a>
+    <a href="/oferta.html">Публичная оферта</a>
+	<a href="/obrabotka.html">Обработка персональных данных</a>
+	<a href="/policy.html">Политика конфиденциальности</a>
+
+  </div>
+</div>
+
+
+<div class="blur-bg"></div>
+
+<script>
+  const goHomeLink = document.querySelector('.go-home');
+  const regionFromStorage = localStorage.getItem('user_region');
+  const cityFromStorage = localStorage.getItem('user_city');
+
+  if (regionFromStorage && cityFromStorage && location.pathname.includes(cityFromStorage)) {
+    goHomeLink.href = `/${regionFromStorage}/${cityFromStorage}/index.html`;
+  }
+</script>
+
+
+<script src="../../js/city-data.js"></script>
+<script src="../../js/scripts.js" defer></script>
+
+<script src="../../js/useFilter.hook.js"></script>
+<script src="../../js/hyperfavorites.rehook.js"></script>
+
+
+<script>
+  window.addEventListener("load", () => {
+    document.getElementById("loader-overlay")?.remove();
+  });
+</script>
+
+
+
+
+
+
+
+
+
+
+</body>
+</html>
